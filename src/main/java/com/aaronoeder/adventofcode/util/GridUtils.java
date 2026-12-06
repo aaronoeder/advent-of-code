@@ -9,15 +9,15 @@ import java.util.function.Predicate;
 public final class GridUtils {
     private GridUtils() {}
 
-    public static Coord getCoordInGridHaving(Character[][] grid, Predicate<Character> evaluator) {
+    public static <T> Coord getCoordInGridHaving(T[][] grid, Predicate<T> evaluator) {
         return getCoordsInGridHaving(grid, evaluator).getFirst();
     }
 
-    public static List<Coord> getCoordsInGridHaving(Character[][] grid, Predicate<Character> evaluator) {
+    public static <T> List<Coord> getCoordsInGridHaving(T[][] grid, Predicate<T> evaluator) {
         List<Coord> coords = new ArrayList<>();
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
-                char ch = grid[i][j];
+                T ch = grid[i][j];
                 if (evaluator.test(ch)) {
                     coords.add(new Coord(i, j));
                 }
